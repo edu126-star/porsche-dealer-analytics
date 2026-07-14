@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche | Sales Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0C0E;
+    --bg-elevated:#111417;
+    --panel:#14171B;
+    --panel-2:#1A1E22;
+    --panel-hover:#1F2327;
+    --border:rgba(255,255,255,0.07);
+    --border-strong:rgba(255,255,255,0.14);
+    --text-primary:#F3F1EA;
+    --text-secondary:#9CA1A8;
+    --text-muted:#5F6469;
+    --red:#D5001C;
+    --red-dim:rgba(213,0,28,0.14);
+    --gold:#C6A566;
+    --gold-dim:rgba(198,165,102,0.14);
+    --c1:#D5001C;
+    --c2:#C6A566;
+    --c3:#4A6670;
+    --c4:#8C7A6B;
+    --c5:#6B4E71;
+    --c6:#4E7A63;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg); color:var(--text-primary); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  body{min-height:100vh; padding-bottom:4rem;}
+  .mono{font-family:'Roboto Mono',monospace;}
+  .display{font-family:'Big Shoulders Display',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.6rem 3rem; border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, var(--bg-elevated), var(--bg));
+  }
+  .brand{display:flex; align-items:center; gap:1rem;}
+  .crest{
+    width:38px; height:38px; border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .crest::before{
+    content:"P"; font-family:'Big Shoulders Display',sans-serif; font-weight:700;
+    color:var(--gold); font-size:18px;
+  }
+  .brand-text .wordmark{font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:22px; letter-spacing:0.16em; line-height:1;}
+  .brand-text .sub{font-size:11px; color:var(--text-secondary); letter-spacing:0.12em; text-transform:uppercase; margin-top:2px;}
+  .topbar-right{display:flex; align-items:center; gap:2rem;}
+  .topbar-meta{text-align:right;}
+  .topbar-meta .label{font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase;}
+  .topbar-meta .value{font-size:13px; color:var(--text-secondary); margin-top:2px;}
+  .gold-line{height:1px; background:linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);}
+
+  /* ===== LAYOUT ===== */
+  .wrap{padding:2.4rem 3rem 0;}
+  .section-title{
+    display:flex; align-items:baseline; gap:0.7rem; margin-bottom:1.1rem;
+  }
+  .section-title h2{font-family:'Big Shoulders Display',sans-serif; font-weight:600; font-size:19px; letter-spacing:0.03em; text-transform:uppercase;}
+  .section-title .rule{flex:1; height:1px; background:var(--border);}
+  .section-note{font-size:12px; color:var(--text-muted); margin-bottom:1.4rem; max-width:720px; line-height:1.6;}
+
+  /* ===== FILTERS ===== */
+  .filters{
+    display:grid; grid-template-columns:repeat(4, 1fr) auto;
+    gap:0.9rem; padding:1.3rem; background:var(--panel);
+    border:1px solid var(--border); border-radius:2px; margin-bottom:2.4rem;
+    align-items:end;
+  }
+  .filter-group label{
+    display:block; font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--text-muted); margin-bottom:0.5rem;
+  }
+  select{
+    width:100%; background:var(--panel-2); border:1px solid var(--border-strong);
+    color:var(--text-primary); padding:0.65rem 0.8rem; font-size:13px;
+    font-family:'Inter',sans-serif; border-radius:1px; appearance:none;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%239CA1A8"/></svg>');
+    background-repeat:no-repeat; background-position:right 0.9rem center;
+    cursor:pointer; transition:border-color .15s;
+  }
+  select:hover, select:focus{border-color:var(--gold); outline:none;}
+  .reset-btn{
+    background:transparent; border:1px solid var(--border-strong); color:var(--text-secondary);
+    padding:0.65rem 1.2rem; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    border-radius:1px; cursor:pointer; white-space:nowrap; transition:all .15s;
+    font-family:'Inter',sans-serif; height:38px;
+  }
+  .reset-btn:hover{border-color:var(--red); color:var(--red);}
+
+  /* ===== KPI ===== */
+  .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2.6rem;}
+  .kpi-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:2px;
+    padding:1.4rem 1.5rem; position:relative; overflow:hidden;
+  }
+  .kpi-card::before{
+    content:""; position:absolute; top:0; left:0; width:2px; height:100%;
+    background:var(--gold);
+  }
+  .kpi-card .kpi-label{font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.7rem;}
+  .kpi-card .kpi-value{font-family:'Big Shoulders Display',sans-serif; font-weight:600; font-size:32px; letter-spacing:0.01em; line-height:1;}
+  .kpi-card .kpi-value.small{font-size:22px; font-family:'Inter',sans-serif; font-weight:600; text-transform:none; letter-spacing:0;}
+  .kpi-card .kpi-sub{font-size:11.5px; color:var(--text-secondary); margin-top:0.6rem;}
+
+  /* ===== GRID ===== */
+  .chart-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:1.2rem; margin-bottom:2.6rem;}
+  .panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:2px; padding:1.5rem 1.6rem;
+  }
+  .panel-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.2rem;}
+  .panel-head h3{font-size:14px; font-weight:600; letter-spacing:0.01em;}
+  .panel-head .eyebrow{font-size:10px; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase;}
+  .chart-box{position:relative; width:100%;}
+
+  .legend-row{display:flex; flex-wrap:wrap; gap:0.9rem 1.2rem; margin-top:1rem; font-size:11.5px; color:var(--text-secondary);}
+  .legend-item{display:flex; align-items:center; gap:6px;}
+  .legend-dot{width:8px; height:8px; border-radius:1px; flex-shrink:0;}
+
+  /* ===== INSIGHTS / TABLE ===== */
+  .insight-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:2.6rem;}
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th{
+    text-align:left; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-muted); font-weight:500; padding:0 0.4rem 0.7rem; border-bottom:1px solid var(--border-strong);
+  }
+  td{padding:0.65rem 0.4rem; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:middle;}
+  td.strong{color:var(--text-primary); font-weight:500;}
+  tr:hover td{background:var(--panel-hover);}
+  .rank{
+    display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px;
+    border:1px solid var(--border-strong); border-radius:50%; font-size:10px; color:var(--text-muted); margin-right:0.5rem;
+  }
+  .badge{
+    display:inline-block; font-size:10px; padding:2px 8px; border-radius:1px;
+    background:var(--gold-dim); color:var(--gold); letter-spacing:0.03em; border:1px solid rgba(198,165,102,0.3);
+  }
+  .badge.red{background:var(--red-dim); color:#F0798A; border-color:rgba(213,0,28,0.35);}
+
+  .insight-list{display:flex; flex-direction:column; gap:0.85rem;}
+  .insight-line{
+    display:flex; gap:0.9rem; padding:0.85rem 0; border-bottom:1px solid var(--border);
+  }
+  .insight-line:last-child{border-bottom:none; padding-bottom:0;}
+  .insight-icon{
+    width:28px; height:28px; border-radius:50%; background:var(--panel-2); border:1px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--gold); font-size:12px; font-weight:600;
+  }
+  .insight-text .t1{font-size:13px; color:var(--text-primary); font-weight:500; margin-bottom:2px;}
+  .insight-text .t2{font-size:11.5px; color:var(--text-secondary); line-height:1.5;}
+
+  .footer-note{
+    display:flex; align-items:center; gap:0.6rem; font-size:11px; color:var(--text-muted);
+    padding:1.2rem 0 0.4rem; border-top:1px solid var(--border);
+  }
+  .dot-warn{width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;}
+
+  @media (max-width: 980px){
+    .filters{grid-template-columns:1fr 1fr;}
+    .kpi-row{grid-template-columns:1fr 1fr;}
+    .chart-grid, .insight-grid{grid-template-columns:1fr;}
+    .wrap, .topbar{padding-left:1.2rem; padding-right:1.2rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="crest"></div>
+    <div class="brand-text">
+      <div class="wordmark">Porsche</div>
+      <div class="sub">Sales Intelligence &middot; Brasil</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-meta">
+      <div class="label">Registros na base</div>
+      <div class="value mono" id="metaTotal">100 vendas</div>
+    </div>
+    <div class="topbar-meta">
+      <div class="label">Período de referência</div>
+      <div class="value mono">2020 &ndash; 2026</div>
+    </div>
+  </div>
+</div>
+<div class="gold-line"></div>
+
+<div class="wrap">
+
+  <div class="section-title" style="margin-top:2rem;">
+    <h2>Filtros</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="filters">
+    <div class="filter-group">
+      <label for="fModel">Modelo</label>
+      <select id="fModel"><option value="">Todos os modelos</option></select>
+    </div>
+    <div class="filter-group">
+      <label for="fYear">Ano do modelo</label>
+      <select id="fYear"><option value="">Todos os anos</option></select>
+    </div>
+    <div class="filter-group">
+      <label for="fCity">Cidade</label>
+      <select id="fCity"><option value="">Todas as cidades</option></select>
+    </div>
+    <div class="filter-group">
+      <label for="fPay">Forma de pagamento</label>
+      <select id="fPay"><option value="">Todas as formas</option></select>
+    </div>
+    <button class="reset-btn" id="resetBtn">Limpar filtros</button>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Total de vendas</div>
+      <div class="kpi-value" id="kpiCount">0</div>
+      <div class="kpi-sub" id="kpiCountSub">unidades no recorte atual</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Receita total</div>
+      <div class="kpi-value" id="kpiRevenue">$0</div>
+      <div class="kpi-sub" id="kpiRevenueSub">soma de preços de venda</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Preço médio</div>
+      <div class="kpi-value" id="kpiAvg">$0</div>
+      <div class="kpi-sub" id="kpiAvgSub">por veículo vendido</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Modelo mais vendido</div>
+      <div class="kpi-value small" id="kpiTopModel">&mdash;</div>
+      <div class="kpi-sub" id="kpiTopModelSub">no recorte atual</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Desempenho de modelos e receita</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="chart-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Popularidade</div>
+          <h3>Modelos mais vendidos</h3>
+        </div>
+      </div>
+      <div class="chart-box" style="height:300px;">
+        <canvas id="modelChart" role="img" aria-label="Gráfico de barras mostrando as unidades vendidas por modelo Porsche">Ranking de modelos por unidades vendidas.</canvas>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Financeiro</div>
+          <h3>Formas de pagamento</h3>
+        </div>
+      </div>
+      <div class="chart-box" style="height:230px;">
+        <canvas id="payChart" role="img" aria-label="Gráfico de rosca mostrando a distribuição das vendas por forma de pagamento">Distribuição de vendas por forma de pagamento.</canvas>
+      </div>
+      <div class="legend-row" id="payLegend"></div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Ano de modelo mais vendido no período</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="section-note">
+    Distribuição das vendas por ano de fabricação (model year) dentro do recorte de filtros ativo &mdash; identifica qual geração de veículo mais saiu no período selecionado.
+  </div>
+  <div class="chart-grid" style="grid-template-columns:1fr;">
+    <div class="panel">
+      <div class="chart-box" style="height:260px;">
+        <canvas id="yearChart" role="img" aria-label="Gráfico de barras mostrando o número de vendas por ano de modelo">Vendas por ano de modelo.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Leitura por cidade</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="section-note">
+    A base cobre 79 cidades distintas em 100 vendas &mdash; a maior parte das cidades registra apenas uma venda. Os destaques abaixo priorizam cidades com volume real para leitura de padrão de consumo.
+  </div>
+  <div class="insight-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Ranking</div>
+          <h3>Cidades com maior volume</h3>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Cidade</th><th>Modelo top</th><th>Unid.</th><th>Receita</th></tr>
+        </thead>
+        <tbody id="cityTableBody"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Leitura automática</div>
+          <h3>Insights de vendas populares</h3>
+        </div>
+      </div>
+      <div class="insight-list" id="insightList"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <div class="dot-warn"></div>
+    <span id="dataQualityNote">Nota de qualidade de dados: 24 registros (24%) têm data de venda inválida na origem; os filtros e KPIs acima usam ano de modelo e demais campos íntegros, não a data de venda.</span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const RAW = [{"sale_id": 6, "SaleDateSanitized": null, "customer_name": "Michael Adams", "PorscheModelSanitized": "718 Cayman", "ModelYearSanitized": 2022, "SalesPriceSanitized": 79500.0, "VehicleMileageSanitized": 9800, "PayMethodSanitized": "Credit Card", "CitySanitized": "Boston", "StateSanitized": "MA", "salesperson": "kevin", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 7, "SaleDateSanitized": "2024-03-14", "customer_name": "SOPHIA Miller", "PorscheModelSanitized": "911 Turbo S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 235000.0, "VehicleMileageSanitized": 1200, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Seattle", "StateSanitized": "WA", "salesperson": "AMANDA scott", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 8, "SaleDateSanitized": "2024-04-18", "customer_name": "Daniel-Jones", "PorscheModelSanitized": "Cayenne Coupe", "ModelYearSanitized": 2023, "SalesPriceSanitized": 112750.0, "VehicleMileageSanitized": 6400, "PayMethodSanitized": "Financing", "CitySanitized": "Austin", "StateSanitized": "TX", "salesperson": "Brian Hall", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 9, "SaleDateSanitized": null, "customer_name": "Olivia Brown", "PorscheModelSanitized": "Macan S", "ModelYearSanitized": 2021, "SalesPriceSanitized": 68900.0, "VehicleMileageSanitized": 28, "PayMethodSanitized": "Cash", "CitySanitized": "Denver", "StateSanitized": "CO", "salesperson": "jessica", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 10, "SaleDateSanitized": "2024-05-22", "customer_name": "Ethan Wilson", "PorscheModelSanitized": "Taycan 4S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 121000.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Los Angeles", "StateSanitized": "CA", "salesperson": "Thomas King", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 11, "SaleDateSanitized": "2024-08-06", "customer_name": "Ava Martinez", "PorscheModelSanitized": "Panamera 4", "ModelYearSanitized": 2023, "SalesPriceSanitized": 104500.0, "VehicleMileageSanitized": 14500, "PayMethodSanitized": "Credit Card", "CitySanitized": "Miami", "StateSanitized": "FL", "salesperson": "LISA ray", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 12, "SaleDateSanitized": "2024-07-11", "customer_name": "Noah Davis", "PorscheModelSanitized": "911 Carrera S", "ModelYearSanitized": 2020, "SalesPriceSanitized": 96300.0, "VehicleMileageSanitized": 41000, "PayMethodSanitized": "Lease", "CitySanitized": "New York", "StateSanitized": "NY", "salesperson": "Mark Evans", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 13, "SaleDateSanitized": null, "customer_name": "Isabella Garcia", "PorscheModelSanitized": "Cayenne E-Hybrid", "ModelYearSanitized": 2022, "SalesPriceSanitized": 89750.0, "VehicleMileageSanitized": 11744, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "San Diego", "StateSanitized": "CA", "salesperson": "nancy reed", "DeliveryStatusSanitized": "Pending Approval"}, {"sale_id": 14, "SaleDateSanitized": "2024-08-19", "customer_name": "Liam Rodriguez", "PorscheModelSanitized": "718 Boxster", "ModelYearSanitized": 2021, "SalesPriceSanitized": 73500.0, "VehicleMileageSanitized": 22300, "PayMethodSanitized": "Debit Card", "CitySanitized": "Chicago", "StateSanitized": "IL", "salesperson": "George Bell", "DeliveryStatusSanitized": "Shipped"}, {"sale_id": 15, "SaleDateSanitized": "2024-09-02", "customer_name": "Mia Hernandez", "PorscheModelSanitized": "Macan GTS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 95000.0, "VehicleMileageSanitized": 3500, "PayMethodSanitized": "Financing", "CitySanitized": "Phoenix", "StateSanitized": "AZ", "salesperson": "Helen Brooks", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 16, "SaleDateSanitized": "2024-09-17", "customer_name": "James Lopez", "PorscheModelSanitized": "Taycan Turbo", "ModelYearSanitized": 2023, "SalesPriceSanitized": 153200.5, "VehicleMileageSanitized": 11, "PayMethodSanitized": "ACH Payment", "CitySanitized": "Dallas", "StateSanitized": "TX", "salesperson": "samuel price", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 17, "SaleDateSanitized": null, "customer_name": "Charlotte Young", "PorscheModelSanitized": "911 GT3", "ModelYearSanitized": 2024, "SalesPriceSanitized": 241000.0, "VehicleMileageSanitized": 750, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Las Vegas", "StateSanitized": "NV", "salesperson": "PETER Ford", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 18, "SaleDateSanitized": "2024-05-11", "customer_name": "Benjamin Allen", "PorscheModelSanitized": "Panamera Turbo S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 132000.0, "VehicleMileageSanitized": 19250, "PayMethodSanitized": "Cash", "CitySanitized": "San Jose", "StateSanitized": "CA", "salesperson": "Angela Green", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 19, "SaleDateSanitized": "2024-12-12", "customer_name": "Amelia King", "PorscheModelSanitized": "Cayenne Turbo GT", "ModelYearSanitized": 2024, "SalesPriceSanitized": 188000.0, "VehicleMileageSanitized": 2100, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "Houston", "StateSanitized": "TX", "salesperson": "Victor Stone", "DeliveryStatusSanitized": "Awaiting Delivery"}, {"sale_id": 20, "SaleDateSanitized": "2024-12-25", "customer_name": "Lucas Wright", "PorscheModelSanitized": "911 Carrera Cabriolet", "ModelYearSanitized": 2023, "SalesPriceSanitized": 127800.0, "VehicleMileageSanitized": 12000, "PayMethodSanitized": "Credit Card", "CitySanitized": "Atlanta", "StateSanitized": "GA", "salesperson": "rachel turner", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 21, "SaleDateSanitized": "2025-01-06", "customer_name": "Harper Scott", "PorscheModelSanitized": "Macan", "ModelYearSanitized": 2021, "SalesPriceSanitized": 58900.0, "VehicleMileageSanitized": 33700, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Orlando", "StateSanitized": "FL", "salesperson": "Chris Moore", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 22, "SaleDateSanitized": null, "customer_name": "Henry Torres", "PorscheModelSanitized": "718 Spyder RS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 164000.0, "VehicleMileageSanitized": 900, "PayMethodSanitized": "Financing", "CitySanitized": "Portland", "StateSanitized": "OR", "salesperson": "LAURA Hill", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 23, "SaleDateSanitized": "2025-02-14", "customer_name": "Evelyn Nguyen", "PorscheModelSanitized": "Taycan Cross Turismo", "ModelYearSanitized": 2023, "SalesPriceSanitized": 118500.0, "VehicleMileageSanitized": 7800, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Charlotte", "StateSanitized": "NC", "salesperson": "Martin Young", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 24, "SaleDateSanitized": null, "customer_name": "Alexander Flores", "PorscheModelSanitized": "Cayenne S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 91300.0, "VehicleMileageSanitized": 16000, "PayMethodSanitized": "Credit Card", "CitySanitized": "Nashville", "StateSanitized": "TN", "salesperson": "Diana Cooper", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 25, "SaleDateSanitized": "2025-03-21", "customer_name": "Abigail Carter", "PorscheModelSanitized": "911 Targa 4S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 158750.0, "VehicleMileageSanitized": 2500, "PayMethodSanitized": "Lease", "CitySanitized": "Minneapolis", "StateSanitized": "MN", "salesperson": "Steve Gray", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 26, "SaleDateSanitized": "2025-03-28", "customer_name": "Jack Mitchell", "PorscheModelSanitized": "Panamera", "ModelYearSanitized": 2020, "SalesPriceSanitized": 72000.0, "VehicleMileageSanitized": 49000, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Philadelphia", "StateSanitized": "PA", "salesperson": "Olivia Ross", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 27, "SaleDateSanitized": "2025-04-09", "customer_name": "Emily Perez", "PorscheModelSanitized": "Macan Electric", "ModelYearSanitized": 2025, "SalesPriceSanitized": 86500.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "San Antonio", "StateSanitized": "TX", "salesperson": "Patrick Wood", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 28, "SaleDateSanitized": null, "customer_name": "William Roberts", "PorscheModelSanitized": "911 Dakar", "ModelYearSanitized": 2024, "SalesPriceSanitized": 270000.0, "VehicleMileageSanitized": 1050, "PayMethodSanitized": "Cash", "CitySanitized": "Salt Lake City", "StateSanitized": "UT", "salesperson": "Karen Diaz", "DeliveryStatusSanitized": "Awaiting Pickup"}, {"sale_id": 29, "SaleDateSanitized": "2025-05-12", "customer_name": "Sofia Turner", "PorscheModelSanitized": "Taycan GTS", "ModelYearSanitized": 2023, "SalesPriceSanitized": 139000.0, "VehicleMileageSanitized": 6250, "PayMethodSanitized": "Financing", "CitySanitized": "Raleigh", "StateSanitized": "NC", "salesperson": "Justin Cox", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 30, "SaleDateSanitized": "2025-06-18", "customer_name": "Mason Phillips", "PorscheModelSanitized": "Cayenne", "ModelYearSanitized": 2021, "SalesPriceSanitized": 76800.0, "VehicleMileageSanitized": 38400, "PayMethodSanitized": "Credit Card", "CitySanitized": "Detroit", "StateSanitized": "MI", "salesperson": "Betty Ward", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 31, "SaleDateSanitized": null, "customer_name": "Ella Campbell", "PorscheModelSanitized": "718 Cayman GT4 RS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 173600.0, "VehicleMileageSanitized": 400, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Columbus", "StateSanitized": "OH", "salesperson": "Gary Reed", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 32, "SaleDateSanitized": "2025-07-07", "customer_name": "Logan Parker", "PorscheModelSanitized": "911 Carrera GTS", "ModelYearSanitized": 2022, "SalesPriceSanitized": 119900.0, "VehicleMileageSanitized": 13600, "PayMethodSanitized": "Cash", "CitySanitized": "Indianapolis", "StateSanitized": "IN", "salesperson": "maria foster", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 33, "SaleDateSanitized": "2025-07-22", "customer_name": "Grace Evans", "PorscheModelSanitized": "Panamera 4 E-Hybrid", "ModelYearSanitized": 2023, "SalesPriceSanitized": 109250.0, "VehicleMileageSanitized": 8900, "PayMethodSanitized": "Lease", "CitySanitized": "Fort Worth", "StateSanitized": "TX", "salesperson": "Harold Bennett", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 34, "SaleDateSanitized": "2025-08-14", "customer_name": "Jacob Edwards", "PorscheModelSanitized": "Macan T", "ModelYearSanitized": 2022, "SalesPriceSanitized": 82000.0, "VehicleMileageSanitized": 21750, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Jacksonville", "StateSanitized": "FL", "salesperson": "Teresa Cook", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 35, "SaleDateSanitized": "2025-09-01", "customer_name": "Victoria Collins", "PorscheModelSanitized": "Taycan Turbo S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 214000.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "San Diego", "StateSanitized": "CA", "salesperson": "Frank Morgan", "DeliveryStatusSanitized": "Pending Review"}, {"sale_id": 36, "SaleDateSanitized": null, "customer_name": "Andrew Simmons", "PorscheModelSanitized": "911 Carrera", "ModelYearSanitized": 2024, "SalesPriceSanitized": 124500.0, "VehicleMileageSanitized": 4800, "PayMethodSanitized": "Credit Card", "CitySanitized": "Tampa", "StateSanitized": "FL", "salesperson": "natalie", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 37, "SaleDateSanitized": "2025-09-18", "customer_name": "Chloe Bennett", "PorscheModelSanitized": "Cayenne S", "ModelYearSanitized": 2023, "SalesPriceSanitized": 98200.0, "VehicleMileageSanitized": 12200, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Sacramento", "StateSanitized": "CA", "salesperson": "ERIC woods", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 38, "SaleDateSanitized": "2025-10-04", "customer_name": "Ryan-Cooper", "PorscheModelSanitized": "Macan", "ModelYearSanitized": 2022, "SalesPriceSanitized": 67500.0, "VehicleMileageSanitized": 24100, "PayMethodSanitized": "Financing", "CitySanitized": "Cleveland", "StateSanitized": "OH", "salesperson": "Patricia Fox", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 39, "SaleDateSanitized": "2025-10-12", "customer_name": "Hannah Reed", "PorscheModelSanitized": "Taycan", "ModelYearSanitized": 2025, "SalesPriceSanitized": 116900.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Milwaukee", "StateSanitized": "WI", "salesperson": "alan price", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 40, "SaleDateSanitized": "2025-10-29", "customer_name": "Dylan Parker", "PorscheModelSanitized": "Panamera 4S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 112000.0, "VehicleMileageSanitized": 10, "PayMethodSanitized": "Cash", "CitySanitized": "Kansas City", "StateSanitized": "MO", "salesperson": "Sandra Hill", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 41, "SaleDateSanitized": "2025-02-11", "customer_name": "Lily Coleman", "PorscheModelSanitized": "718 Boxster", "ModelYearSanitized": 2021, "SalesPriceSanitized": 74000.0, "VehicleMileageSanitized": 31000, "PayMethodSanitized": "Debit Card", "CitySanitized": "Omaha", "StateSanitized": "NE", "salesperson": "Victor Lee", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 42, "SaleDateSanitized": "2025-11-16", "customer_name": "Nathan Hughes", "PorscheModelSanitized": "911 Turbo", "ModelYearSanitized": 2024, "SalesPriceSanitized": 198300.0, "VehicleMileageSanitized": 2400, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Albuquerque", "StateSanitized": "NM", "salesperson": "monica", "DeliveryStatusSanitized": "Awaiting Delivery"}, {"sale_id": 43, "SaleDateSanitized": null, "customer_name": "Zoe Foster", "PorscheModelSanitized": "Cayenne Coupe", "ModelYearSanitized": 2023, "SalesPriceSanitized": 103750.0, "VehicleMileageSanitized": 6773, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Tucson", "StateSanitized": "AZ", "salesperson": "Gregory Adams", "DeliveryStatusSanitized": "Pending Approval"}, {"sale_id": 44, "SaleDateSanitized": null, "customer_name": "Caleb Ward", "PorscheModelSanitized": "Macan GTS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 93600.0, "VehicleMileageSanitized": 5800, "PayMethodSanitized": "Financing", "CitySanitized": "Fresno", "StateSanitized": "CA", "salesperson": "Laura West", "DeliveryStatusSanitized": "Shipped"}, {"sale_id": 45, "SaleDateSanitized": "2025-12-07", "customer_name": "Stella Brooks", "PorscheModelSanitized": "Taycan 4S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 129000.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "ACH Payment", "CitySanitized": "Virginia Beach", "StateSanitized": "VA", "salesperson": "Henry King", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 46, "SaleDateSanitized": "2025-12-22", "customer_name": "Owen Bryant", "PorscheModelSanitized": "Panamera Turbo", "ModelYearSanitized": 2022, "SalesPriceSanitized": 136000.0, "VehicleMileageSanitized": 18400, "PayMethodSanitized": "Credit Card", "CitySanitized": "Colorado Springs", "StateSanitized": "CO", "salesperson": "amber clark", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 47, "SaleDateSanitized": null, "customer_name": "Nora Simmons", "PorscheModelSanitized": "911 GT3 RS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 286500.0, "VehicleMileageSanitized": 700, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Arlington", "StateSanitized": "TX", "salesperson": "PETER Lane", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 48, "SaleDateSanitized": "2026-01-08", "customer_name": "Isaac Butler", "PorscheModelSanitized": "Cayenne E-Hybrid", "ModelYearSanitized": 2023, "SalesPriceSanitized": 92800.0, "VehicleMileageSanitized": 15000, "PayMethodSanitized": "Lease", "CitySanitized": "Bakersfield", "StateSanitized": "CA", "salesperson": "Grace Morris", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 49, "SaleDateSanitized": "2026-01-15", "customer_name": "Leah Henderson", "PorscheModelSanitized": "Macan T", "ModelYearSanitized": 2022, "SalesPriceSanitized": 72400.0, "VehicleMileageSanitized": 19750, "PayMethodSanitized": "Cash", "CitySanitized": "Mesa", "StateSanitized": "AZ", "salesperson": "Kyle Perry", "DeliveryStatusSanitized": "Awaiting Pickup"}, {"sale_id": 50, "SaleDateSanitized": "2026-01-28", "customer_name": "Christian Bailey", "PorscheModelSanitized": "Taycan Turbo", "ModelYearSanitized": 2025, "SalesPriceSanitized": 158500.0, "VehicleMileageSanitized": 3200, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "Atlanta", "StateSanitized": "GA", "salesperson": "megan reed", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 51, "SaleDateSanitized": "2026-02-03", "customer_name": "Audrey Russell", "PorscheModelSanitized": "718 Cayman", "ModelYearSanitized": 2021, "SalesPriceSanitized": 69900.0, "VehicleMileageSanitized": 27600, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Long Beach", "StateSanitized": "CA", "salesperson": "Carl Simmons", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 52, "SaleDateSanitized": null, "customer_name": "Hunter Griffin", "PorscheModelSanitized": "911 Targa 4", "ModelYearSanitized": 2024, "SalesPriceSanitized": 141250.0, "VehicleMileageSanitized": 2100, "PayMethodSanitized": "Financing", "CitySanitized": "Oakland", "StateSanitized": "CA", "salesperson": "LINDA cole", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 53, "SaleDateSanitized": "2026-02-19", "customer_name": "Scarlett Diaz", "PorscheModelSanitized": "Panamera", "ModelYearSanitized": 2020, "SalesPriceSanitized": 71500.0, "VehicleMileageSanitized": 52000, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Tulsa", "StateSanitized": "OK", "salesperson": "Martin Brooks", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 54, "SaleDateSanitized": "2026-02-25", "customer_name": "Eli Jenkins", "PorscheModelSanitized": "Cayenne Turbo", "ModelYearSanitized": 2023, "SalesPriceSanitized": 146800.0, "VehicleMileageSanitized": 11300, "PayMethodSanitized": "Credit Card", "CitySanitized": "Wichita", "StateSanitized": "KS", "salesperson": "Diana Long", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 55, "SaleDateSanitized": "2026-03-01", "customer_name": "Madison Powell", "PorscheModelSanitized": "Macan Electric", "ModelYearSanitized": 2025, "SalesPriceSanitized": 89700.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Lease", "CitySanitized": "New Orleans", "StateSanitized": "LA", "salesperson": "Steve Ross", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 56, "SaleDateSanitized": "2026-03-14", "customer_name": "Adrian Sanders", "PorscheModelSanitized": "911 Carrera S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 104600.0, "VehicleMileageSanitized": 15900, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Honolulu", "StateSanitized": "HI", "salesperson": "Olivia Cruz", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 57, "SaleDateSanitized": null, "customer_name": "Penelope Barnes", "PorscheModelSanitized": "Taycan GTS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 142000.0, "VehicleMileageSanitized": 6600, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Anaheim", "StateSanitized": "CA", "salesperson": "Patrick Wood", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 58, "SaleDateSanitized": "2026-04-08", "customer_name": "Nolan Fisher", "PorscheModelSanitized": "Cayenne", "ModelYearSanitized": 2021, "SalesPriceSanitized": 78400.0, "VehicleMileageSanitized": 40250, "PayMethodSanitized": "Cash", "CitySanitized": "Henderson", "StateSanitized": "NV", "salesperson": "Karen Stone", "DeliveryStatusSanitized": "Awaiting Review"}, {"sale_id": 59, "SaleDateSanitized": null, "customer_name": "Layla Marshall", "PorscheModelSanitized": "718 Spyder RS", "ModelYearSanitized": 2025, "SalesPriceSanitized": 169000.0, "VehicleMileageSanitized": 850, "PayMethodSanitized": "Financing", "CitySanitized": "Lexington", "StateSanitized": "KY", "salesperson": "justin fox", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 60, "SaleDateSanitized": "2026-04-21", "customer_name": "Gabriel Owens", "PorscheModelSanitized": "911 Dakar", "ModelYearSanitized": 2024, "SalesPriceSanitized": 268900.0, "VehicleMileageSanitized": 1400, "PayMethodSanitized": "Credit Card", "CitySanitized": "Riverside", "StateSanitized": "CA", "salesperson": "Betty James", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 61, "SaleDateSanitized": "2026-04-29", "customer_name": "Victoria Hart", "PorscheModelSanitized": "Panamera 4", "ModelYearSanitized": 2023, "SalesPriceSanitized": 101300.0, "VehicleMileageSanitized": 12700, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Corpus Christi", "StateSanitized": "TX", "salesperson": "Gary Price", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 62, "SaleDateSanitized": "2026-05-05", "customer_name": "Julian Stone", "PorscheModelSanitized": "Macan S", "ModelYearSanitized": 2021, "SalesPriceSanitized": 66750.0, "VehicleMileageSanitized": 29800, "PayMethodSanitized": "Cash", "CitySanitized": "St. Louis", "StateSanitized": "MO", "salesperson": "maria green", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 63, "SaleDateSanitized": "2026-05-14", "customer_name": "Brooklyn Webb", "PorscheModelSanitized": "Taycan Cross Turismo", "ModelYearSanitized": 2024, "SalesPriceSanitized": 127900.0, "VehicleMileageSanitized": 7500, "PayMethodSanitized": "Lease", "CitySanitized": "Pittsburgh", "StateSanitized": "PA", "salesperson": "Harold Young", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 64, "SaleDateSanitized": "2026-05-23", "customer_name": "Aaron Kim", "PorscheModelSanitized": "Cayenne Turbo GT", "ModelYearSanitized": 2025, "SalesPriceSanitized": 200000.0, "VehicleMileageSanitized": 1950, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Cincinnati", "StateSanitized": "OH", "salesperson": "Teresa Ward", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 65, "SaleDateSanitized": "2026-06-02", "customer_name": "Claire Watson", "PorscheModelSanitized": "911 Carrera Cabriolet", "ModelYearSanitized": 2023, "SalesPriceSanitized": 132000.0, "VehicleMileageSanitized": 8800, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "Anchorage", "StateSanitized": "AK", "salesperson": "Frank Reed", "DeliveryStatusSanitized": "Pending Review"}, {"sale_id": 66, "SaleDateSanitized": "2026-06-15", "customer_name": "Sebastian Brooks", "PorscheModelSanitized": "718 Cayman GT4 RS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 176400.0, "VehicleMileageSanitized": 600, "PayMethodSanitized": "Credit Card", "CitySanitized": "Plano", "StateSanitized": "TX", "salesperson": "Angela Moore", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 67, "SaleDateSanitized": null, "customer_name": "Bella Ramirez", "PorscheModelSanitized": "Panamera 4 E-Hybrid", "ModelYearSanitized": 2022, "SalesPriceSanitized": 108500.0, "VehicleMileageSanitized": 16200, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Newark", "StateSanitized": "NJ", "salesperson": "rachel west", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 68, "SaleDateSanitized": "2026-07-07", "customer_name": "Miles Peterson", "PorscheModelSanitized": "Macan", "ModelYearSanitized": 2021, "SalesPriceSanitized": 59000.0, "VehicleMileageSanitized": 36000, "PayMethodSanitized": "Financing", "CitySanitized": "Greensboro", "StateSanitized": "NC", "salesperson": "Thomas Fox", "DeliveryStatusSanitized": "Awaiting Delivery"}, {"sale_id": 69, "SaleDateSanitized": "2026-07-20", "customer_name": "Skylar Rogers", "PorscheModelSanitized": "Taycan Turbo S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 218000.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Lincoln", "StateSanitized": "NE", "salesperson": "LISA Dunn", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 70, "SaleDateSanitized": null, "customer_name": "Dominic Kelly", "PorscheModelSanitized": "Cayenne S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 99950.0, "VehicleMileageSanitized": 5300, "PayMethodSanitized": "Debit Card", "CitySanitized": "Jersey City", "StateSanitized": "NJ", "salesperson": "Brian Allen", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 71, "SaleDateSanitized": "2026-04-08", "customer_name": "Lucy Howard", "PorscheModelSanitized": "911 Carrera GTS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 121750.0, "VehicleMileageSanitized": 5872, "PayMethodSanitized": "Credit Card", "CitySanitized": "Chandler", "StateSanitized": "AZ", "salesperson": "George Hall", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 72, "SaleDateSanitized": "2026-08-18", "customer_name": "Everett Cox", "PorscheModelSanitized": "718 Boxster GTS", "ModelYearSanitized": 2023, "SalesPriceSanitized": 91500.0, "VehicleMileageSanitized": 13300, "PayMethodSanitized": "Lease", "CitySanitized": "Reno", "StateSanitized": "NV", "salesperson": "Helen King", "DeliveryStatusSanitized": "Shipped"}, {"sale_id": 73, "SaleDateSanitized": "2026-08-31", "customer_name": "Maya Rivera", "PorscheModelSanitized": "Panamera Turbo S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 134000.0, "VehicleMileageSanitized": 20100, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Buffalo", "StateSanitized": "NY", "salesperson": "samuel price", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 74, "SaleDateSanitized": "2026-09-09", "customer_name": "Connor Ward", "PorscheModelSanitized": "Macan GTS", "ModelYearSanitized": 2024, "SalesPriceSanitized": 96800.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "ACH Payment", "CitySanitized": "Durham", "StateSanitized": "NC", "salesperson": "Peter Ford", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 75, "SaleDateSanitized": "2026-09-17", "customer_name": "Eliana Bell", "PorscheModelSanitized": "Taycan 4S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 131600.0, "VehicleMileageSanitized": 2900, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Laredo", "StateSanitized": "TX", "salesperson": "Angela Green", "DeliveryStatusSanitized": "Pending Approval"}, {"sale_id": 76, "SaleDateSanitized": "2026-09-28", "customer_name": "Cameron Murphy", "PorscheModelSanitized": "Cayenne E-Hybrid", "ModelYearSanitized": 2023, "SalesPriceSanitized": 94300.0, "VehicleMileageSanitized": 13100, "PayMethodSanitized": "Cash", "CitySanitized": "Madison", "StateSanitized": "WI", "salesperson": "Victor Stone", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 77, "SaleDateSanitized": "2026-10-06", "customer_name": "Ariana Cook", "PorscheModelSanitized": "911 Turbo S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 242000.0, "VehicleMileageSanitized": 1100, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "Lubbock", "StateSanitized": "TX", "salesperson": "Rachel Turner", "DeliveryStatusSanitized": "Awaiting Pickup"}, {"sale_id": 78, "SaleDateSanitized": "2026-10-16", "customer_name": "Wesley Morgan", "PorscheModelSanitized": "718 Cayman S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 82750.0, "VehicleMileageSanitized": 22500, "PayMethodSanitized": "Credit Card", "CitySanitized": "Toledo", "StateSanitized": "OH", "salesperson": "Chris Moore", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 79, "SaleDateSanitized": "2026-10-29", "customer_name": "Naomi Peterson", "PorscheModelSanitized": "Macan Electric", "ModelYearSanitized": 2026, "SalesPriceSanitized": 91300.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Irvine", "StateSanitized": "CA", "salesperson": "LAURA Hill", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 80, "SaleDateSanitized": "2026-11-03", "customer_name": "Jason Perry", "PorscheModelSanitized": "Panamera", "ModelYearSanitized": 2021, "SalesPriceSanitized": 79900.0, "VehicleMileageSanitized": 44800, "PayMethodSanitized": "Financing", "CitySanitized": "Garland", "StateSanitized": "TX", "salesperson": "Martin Young", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 81, "SaleDateSanitized": null, "customer_name": "Riley Flores", "PorscheModelSanitized": "Cayenne Coupe", "ModelYearSanitized": 2024, "SalesPriceSanitized": 111000.0, "VehicleMileageSanitized": 6700, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Irving", "StateSanitized": "TX", "salesperson": "Diana Cooper", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 82, "SaleDateSanitized": "2026-12-11", "customer_name": "Hazel Long", "PorscheModelSanitized": "911 Targa 4S", "ModelYearSanitized": 2023, "SalesPriceSanitized": 156500.0, "VehicleMileageSanitized": 4200, "PayMethodSanitized": "Cash", "CitySanitized": "Chesapeake", "StateSanitized": "VA", "salesperson": "Steve Gray", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 83, "SaleDateSanitized": "2026-12-24", "customer_name": "Easton Bailey", "PorscheModelSanitized": "Taycan", "ModelYearSanitized": 2025, "SalesPriceSanitized": 119900.0, "VehicleMileageSanitized": 1250, "PayMethodSanitized": "Lease", "CitySanitized": "Scottsdale", "StateSanitized": "AZ", "salesperson": "Olivia Ross", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 84, "SaleDateSanitized": null, "customer_name": "Aurora Cooper", "PorscheModelSanitized": "Macan T", "ModelYearSanitized": 2022, "SalesPriceSanitized": 73200.0, "VehicleMileageSanitized": 18600, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Norfolk", "StateSanitized": "VA", "salesperson": "Patrick Wood", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 85, "SaleDateSanitized": "2026-12-28", "customer_name": "Colton Richardson", "PorscheModelSanitized": "911 GT3", "ModelYearSanitized": 2024, "SalesPriceSanitized": 224000.0, "VehicleMileageSanitized": 3000, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Boise", "StateSanitized": "ID", "salesperson": "Karen Diaz", "DeliveryStatusSanitized": "Awaiting Delivery"}, {"sale_id": 86, "SaleDateSanitized": "2027-01-15", "customer_name": "Mason Stewart", "PorscheModelSanitized": "911 Carrera", "ModelYearSanitized": 2024, "SalesPriceSanitized": 126900.0, "VehicleMileageSanitized": 7200, "PayMethodSanitized": "Credit Card", "CitySanitized": "Orlando", "StateSanitized": "FL", "salesperson": "kevin brown", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 87, "SaleDateSanitized": "2027-01-29", "customer_name": "Harper Reed", "PorscheModelSanitized": "Cayenne", "ModelYearSanitized": 2023, "SalesPriceSanitized": 84500.0, "VehicleMileageSanitized": 21400, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "San Jose", "StateSanitized": "CA", "salesperson": "AMANDA Lee", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 88, "SaleDateSanitized": "2027-02-11", "customer_name": "Tyler-Morris", "PorscheModelSanitized": "Macan S", "ModelYearSanitized": 2022, "SalesPriceSanitized": 69800.0, "VehicleMileageSanitized": 26300, "PayMethodSanitized": "Financing", "CitySanitized": "Tampa", "StateSanitized": "FL", "salesperson": "Brian Hall", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 89, "SaleDateSanitized": null, "customer_name": "Natalie Brooks", "PorscheModelSanitized": "Taycan 4S", "ModelYearSanitized": 2025, "SalesPriceSanitized": 132700.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Denver", "StateSanitized": "CO", "salesperson": "jessica white", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 90, "SaleDateSanitized": "2027-03-05", "customer_name": "Brandon Parker", "PorscheModelSanitized": "Panamera", "ModelYearSanitized": 2021, "SalesPriceSanitized": 81000.0, "VehicleMileageSanitized": 42, "PayMethodSanitized": "Cash", "CitySanitized": "Austin", "StateSanitized": "TX", "salesperson": "Thomas King", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 91, "SaleDateSanitized": "2027-03-18", "customer_name": "Lauren Foster", "PorscheModelSanitized": "718 Cayman", "ModelYearSanitized": 2023, "SalesPriceSanitized": 78900.0, "VehicleMileageSanitized": 17500, "PayMethodSanitized": "Debit Card", "CitySanitized": "Seattle", "StateSanitized": "WA", "salesperson": "Victor Lee", "DeliveryStatusSanitized": "Cancelled"}, {"sale_id": 92, "SaleDateSanitized": "2027-04-02", "customer_name": "Adam Hughes", "PorscheModelSanitized": "911 Turbo S", "ModelYearSanitized": 2026, "SalesPriceSanitized": 249300.0, "VehicleMileageSanitized": 900, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Boston", "StateSanitized": "MA", "salesperson": "monica green", "DeliveryStatusSanitized": "Awaiting Delivery"}, {"sale_id": 93, "SaleDateSanitized": null, "customer_name": "Julia Coleman", "PorscheModelSanitized": "Cayenne Coupe", "ModelYearSanitized": 2024, "SalesPriceSanitized": 108750.0, "VehicleMileageSanitized": 5530, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Phoenix", "StateSanitized": "AZ", "salesperson": "Gregory Adams", "DeliveryStatusSanitized": "Pending Approval"}, {"sale_id": 94, "SaleDateSanitized": null, "customer_name": "Caleb Simmons", "PorscheModelSanitized": "Macan Electric", "ModelYearSanitized": 2026, "SalesPriceSanitized": 92600.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "Financing", "CitySanitized": "Chicago", "StateSanitized": "IL", "salesperson": "Laura West", "DeliveryStatusSanitized": "Shipped"}, {"sale_id": 95, "SaleDateSanitized": "2027-05-12", "customer_name": "Ariana Price", "PorscheModelSanitized": "Taycan Turbo", "ModelYearSanitized": 2025, "SalesPriceSanitized": 164000.0, "VehicleMileageSanitized": 0, "PayMethodSanitized": "ACH Payment", "CitySanitized": "Dallas", "StateSanitized": "TX", "salesperson": "Henry King", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 96, "SaleDateSanitized": "2027-05-27", "customer_name": "Owen Rivera", "PorscheModelSanitized": "Panamera 4S", "ModelYearSanitized": 2024, "SalesPriceSanitized": 119000.0, "VehicleMileageSanitized": 13400, "PayMethodSanitized": "Credit Card", "CitySanitized": "San Francisco", "StateSanitized": "CA", "salesperson": "amber clark", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 97, "SaleDateSanitized": null, "customer_name": "Nora Bennett", "PorscheModelSanitized": "911 GT3", "ModelYearSanitized": 2026, "SalesPriceSanitized": 232500.0, "VehicleMileageSanitized": 1700, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Las Vegas", "StateSanitized": "NV", "salesperson": "PETER Lane", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 98, "SaleDateSanitized": "2027-06-18", "customer_name": "Isaac Turner", "PorscheModelSanitized": "Cayenne E-Hybrid", "ModelYearSanitized": 2023, "SalesPriceSanitized": 96800.0, "VehicleMileageSanitized": 14000, "PayMethodSanitized": "Lease", "CitySanitized": "Charlotte", "StateSanitized": "NC", "salesperson": "Grace Morris", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 99, "SaleDateSanitized": "2027-07-03", "customer_name": "Leah Scott", "PorscheModelSanitized": "Macan T", "ModelYearSanitized": 2022, "SalesPriceSanitized": 74400.0, "VehicleMileageSanitized": 20750, "PayMethodSanitized": "Cash", "CitySanitized": "Mesa", "StateSanitized": "AZ", "salesperson": "Kyle Perry", "DeliveryStatusSanitized": "Awaiting Pickup"}, {"sale_id": 100, "SaleDateSanitized": "2027-07-22", "customer_name": "Christian Bailey", "PorscheModelSanitized": "Taycan GTS", "ModelYearSanitized": 2025, "SalesPriceSanitized": 148500.0, "VehicleMileageSanitized": 5200, "PayMethodSanitized": "Crypto Payment", "CitySanitized": "Atlanta", "StateSanitized": "GA", "salesperson": "megan reed", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 101, "SaleDateSanitized": "2027-08-08", "customer_name": "Audrey Russell", "PorscheModelSanitized": "718 Boxster", "ModelYearSanitized": 2021, "SalesPriceSanitized": 71900.0, "VehicleMileageSanitized": 29600, "PayMethodSanitized": "Bank Transfer", "CitySanitized": "Long Beach", "StateSanitized": "CA", "salesperson": "Carl Simmons", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 102, "SaleDateSanitized": null, "customer_name": "Hunter Griffin", "PorscheModelSanitized": "911 Targa 4", "ModelYearSanitized": 2024, "SalesPriceSanitized": 143250.0, "VehicleMileageSanitized": 3100, "PayMethodSanitized": "Financing", "CitySanitized": "Oakland", "StateSanitized": "CA", "salesperson": "LINDA cole", "DeliveryStatusSanitized": "In Transit"}, {"sale_id": 103, "SaleDateSanitized": "2027-09-19", "customer_name": "Scarlett Diaz", "PorscheModelSanitized": "Panamera Turbo", "ModelYearSanitized": 2020, "SalesPriceSanitized": 137500.0, "VehicleMileageSanitized": 48000, "PayMethodSanitized": "Wire Transfer", "CitySanitized": "Tulsa", "StateSanitized": "OK", "salesperson": "Martin Brooks", "DeliveryStatusSanitized": "Delivered"}, {"sale_id": 104, "SaleDateSanitized": "2027-09-25", "customer_name": "Eli Jenkins", "PorscheModelSanitized": "Cayenne Turbo GT", "ModelYearSanitized": 2025, "SalesPriceSanitized": 204800.0, "VehicleMileageSanitized": 3300, "PayMethodSanitized": "Credit Card", "CitySanitized": "Wichita", "StateSanitized": "KS", "salesperson": "Diana Long", "DeliveryStatusSanitized": "Pending"}, {"sale_id": 105, "SaleDateSanitized": "2027-10-01", "customer_name": "Madison Powell", "PorscheModelSanitized": "911 Dakar", "ModelYearSanitized": 2024, "SalesPriceSanitized": 271700.0, "VehicleMileageSanitized": 1050, "PayMethodSanitized": "Lease", "CitySanitized": "New Orleans", "StateSanitized": "LA", "salesperson": "Steve Ross", "DeliveryStatusSanitized": "Delivered"}];
+
+const COLORS = ['#D5001C','#C6A566','#4A6670','#8C7A6B','#6B4E71','#4E7A63'];
+const FAMILY_ORDER = ['911','718','Taycan','Panamera','Cayenne','Macan'];
+function familyOf(model){
+  for(const f of FAMILY_ORDER){ if(model.startsWith(f)) return f; }
+  return model.split(' ')[0];
+}
+
+const fmtUSD = (v) => '$' + Math.round(v).toLocaleString('en-US');
+const fmtUSDk = (v) => {
+  const r = Math.round(v);
+  if (Math.abs(r) >= 1000000) return '$' + (r/1000000).toFixed(2) + 'M';
+  if (Math.abs(r) >= 1000) return '$' + (r/1000).toFixed(0) + 'k';
+  return '$' + r;
+};
+
+let charts = {};
+
+function uniqueSorted(arr){ return [...new Set(arr)].sort((a,b)=> typeof a==='number' ? a-b : a.localeCompare(b)); }
+
+function populateFilters(){
+  const models = uniqueSorted(RAW.map(r=>r.PorscheModelSanitized));
+  const years = uniqueSorted(RAW.map(r=>r.ModelYearSanitized));
+  const cities = uniqueSorted(RAW.map(r=>r.CitySanitized));
+  const pays = uniqueSorted(RAW.map(r=>r.PayMethodSanitized));
+
+  const fill = (id, values) => {
+    const sel = document.getElementById(id);
+    values.forEach(v=>{
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v;
+      sel.appendChild(opt);
+    });
+  };
+  fill('fModel', models);
+  fill('fYear', years);
+  fill('fCity', cities);
+  fill('fPay', pays);
+}
+
+function getFiltered(){
+  const m = document.getElementById('fModel').value;
+  const y = document.getElementById('fYear').value;
+  const c = document.getElementById('fCity').value;
+  const p = document.getElementById('fPay').value;
+  return RAW.filter(r=>
+    (!m || r.PorscheModelSanitized===m) &&
+    (!y || String(r.ModelYearSanitized)===y) &&
+    (!c || r.CitySanitized===c) &&
+    (!p || r.PayMethodSanitized===p)
+  );
+}
+
+function updateKPIs(data){
+  const count = data.length;
+  const revenue = data.reduce((s,r)=>s+r.SalesPriceSanitized,0);
+  const avg = count ? revenue/count : 0;
+  document.getElementById('kpiCount').textContent = count;
+  document.getElementById('kpiRevenue').textContent = fmtUSDk(revenue);
+  document.getElementById('kpiRevenue').title = fmtUSD(revenue);
+  document.getElementById('kpiAvg').textContent = fmtUSDk(avg);
+  document.getElementById('kpiAvg').title = fmtUSD(avg);
+
+  const counts = {};
+  data.forEach(r=> counts[r.PorscheModelSanitized] = (counts[r.PorscheModelSanitized]||0)+1);
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('kpiTopModel').textContent = top ? top[0] : '—';
+  document.getElementById('kpiTopModelSub').textContent = top ? top[1] + ' unidade(s) no recorte' : 'sem dados no recorte';
+  document.getElementById('metaTotal').textContent = count + ' venda' + (count===1?'':'s') + ' filtrada' + (count===1?'':'s');
+}
+
+function updateModelChart(data){
+  const counts = {};
+  data.forEach(r=> counts[r.PorscheModelSanitized] = (counts[r.PorscheModelSanitized]||0)+1);
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const labels = sorted.map(s=>s[0]);
+  const values = sorted.map(s=>s[1]);
+  const colors = labels.map(l => COLORS[FAMILY_ORDER.indexOf(familyOf(l)) % COLORS.length] || '#8C7A6B');
+
+  if(charts.model){ charts.model.data.labels=labels; charts.model.data.datasets[0].data=values; charts.model.data.datasets[0].backgroundColor=colors; charts.model.update(); return; }
+
+  charts.model = new Chart(document.getElementById('modelChart'), {
+    type:'bar',
+    data:{ labels, datasets:[{ data: values, backgroundColor: colors, borderRadius:2, maxBarThickness:22 }] },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(ctx)=> ctx.parsed.x + ' unidade(s)' } } },
+      scales:{
+        x:{ grid:{ color:'rgba(255,255,255,0.06)' }, ticks:{ color:'#9CA1A8', font:{size:11} }, beginAtZero:true },
+        y:{ grid:{ display:false }, ticks:{ color:'#F3F1EA', font:{size:11.5} } }
+      }
+    }
+  });
+}
+
+function updatePayChart(data){
+  const counts = {};
+  data.forEach(r=> counts[r.PayMethodSanitized] = (counts[r.PayMethodSanitized]||0)+1);
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const labels = sorted.map(s=>s[0]);
+  const values = sorted.map(s=>s[1]);
+  const total = values.reduce((a,b)=>a+b,0);
+  const palette = ['#D5001C','#C6A566','#4A6670','#8C7A6B','#6B4E71','#4E7A63','#9C8F80','#5A5F63','#B0894F'];
+
+  if(charts.pay){ charts.pay.data.labels=labels; charts.pay.data.datasets[0].data=values; charts.pay.data.datasets[0].backgroundColor=palette.slice(0,labels.length); charts.pay.update(); }
+  else{
+    charts.pay = new Chart(document.getElementById('payChart'), {
+      type:'doughnut',
+      data:{ labels, datasets:[{ data: values, backgroundColor: palette.slice(0,labels.length), borderColor:'#14171B', borderWidth:2 }] },
+      options:{
+        responsive:true, maintainAspectRatio:false, cutout:'68%',
+        plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(ctx)=> ctx.label + ': ' + ctx.parsed + ' (' + Math.round(ctx.parsed/total*100) + '%)' } } }
+      }
+    });
+  }
+
+  const legend = document.getElementById('payLegend');
+  legend.innerHTML = labels.map((l,i)=> `<span class="legend-item"><span class="legend-dot" style="background:${palette[i]}"></span>${l} &middot; ${Math.round(values[i]/total*100)}%</span>`).join('');
+}
+
+function updateYearChart(data){
+  const counts = {};
+  data.forEach(r=> counts[r.ModelYearSanitized] = (counts[r.ModelYearSanitized]||0)+1);
+  const years = uniqueSorted(Object.keys(counts).map(Number));
+  const values = years.map(y=>counts[y]||0);
+  const maxIdx = values.indexOf(Math.max(...values));
+  const colors = years.map((y,i)=> i===maxIdx ? '#D5001C' : '#3A3F44');
+
+  if(charts.year){ charts.year.data.labels=years; charts.year.data.datasets[0].data=values; charts.year.data.datasets[0].backgroundColor=colors; charts.year.update(); return; }
+
+  charts.year = new Chart(document.getElementById('yearChart'), {
+    type:'bar',
+    data:{ labels: years, datasets:[{ data: values, backgroundColor: colors, borderRadius:3, maxBarThickness:46 }] },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(ctx)=> ctx.parsed.y + ' venda(s)' } } },
+      scales:{
+        x:{ grid:{display:false}, ticks:{ color:'#9CA1A8', font:{size:11.5} } },
+        y:{ grid:{ color:'rgba(255,255,255,0.06)' }, ticks:{ color:'#9CA1A8', font:{size:11}, precision:0 }, beginAtZero:true }
+      }
+    }
+  });
+}
+
+function updateCityTable(data){
+  const byCity = {};
+  data.forEach(r=>{
+    if(!byCity[r.CitySanitized]) byCity[r.CitySanitized] = { count:0, revenue:0, models:{} };
+    const c = byCity[r.CitySanitized];
+    c.count++; c.revenue += r.SalesPriceSanitized;
+    c.models[r.PorscheModelSanitized] = (c.models[r.PorscheModelSanitized]||0)+1;
+  });
+  const rows = Object.entries(byCity).map(([city,v])=>{
+    const topModel = Object.entries(v.models).sort((a,b)=>b[1]-a[1])[0][0];
+    return { city, count:v.count, revenue:v.revenue, topModel };
+  }).sort((a,b)=> b.count - a.count || b.revenue - a.revenue).slice(0,8);
+
+  const tbody = document.getElementById('cityTableBody');
+  if(!rows.length){ tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:1.5rem 0;">Nenhum registro no recorte atual.</td></tr>'; return; }
+  tbody.innerHTML = rows.map((r,i)=> `
+    <tr>
+      <td class="strong"><span class="rank">${i+1}</span>${r.city}</td>
+      <td>${r.topModel}</td>
+      <td>${r.count}${r.count>1?' <span class="badge">volume</span>':''}</td>
+      <td class="mono">${fmtUSDk(r.revenue)}</td>
+    </tr>
+  `).join('');
+}
+
+function updateInsights(data){
+  const list = document.getElementById('insightList');
+  if(!data.length){ list.innerHTML = '<div class="insight-text"><div class="t2">Nenhum dado disponível para o recorte selecionado.</div></div>'; return; }
+
+  const byCity = {};
+  data.forEach(r=>{
+    if(!byCity[r.CitySanitized]) byCity[r.CitySanitized] = { count:0, models:{} };
+    byCity[r.CitySanitized].count++;
+    byCity[r.CitySanitized].models[r.PorscheModelSanitized] = (byCity[r.CitySanitized].models[r.PorscheModelSanitized]||0)+1;
+  });
+  const multiCity = Object.entries(byCity).filter(([,v])=>v.count>1).sort((a,b)=>b[1].count-a[1].count);
+
+  const familyCounts = {};
+  data.forEach(r=>{ const f = familyOf(r.PorscheModelSanitized); familyCounts[f] = (familyCounts[f]||0)+1; });
+  const topFamily = Object.entries(familyCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  const yearCounts = {};
+  data.forEach(r=> yearCounts[r.ModelYearSanitized] = (yearCounts[r.ModelYearSanitized]||0)+1);
+  const topYear = Object.entries(yearCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  const singleCityShare = Math.round((Object.values(byCity).filter(v=>v.count===1).length / Object.keys(byCity).length) * 100);
+
+  const items = [];
+
+  if(multiCity.length){
+    const [cityName, v] = multiCity[0];
+    const model = Object.entries(v.models).sort((a,b)=>b[1]-a[1])[0][0];
+    items.push({
+      icon:'①',
+      t1: `${cityName} lidera em volume de vendas`,
+      t2: `${v.count} unidades registradas, com destaque para o ${model}. É a cidade com maior concentração de vendas no recorte atual.`
+    });
+  }
+
+  items.push({
+    icon:'②',
+    t1: `Família ${topFamily[0]} é a mais representativa`,
+    t2: `${topFamily[1]} de ${data.length} vendas (${Math.round(topFamily[1]/data.length*100)}%) pertencem à linha ${topFamily[0]}, indicando forte preferência por esse segmento no recorte selecionado.`
+  });
+
+  items.push({
+    icon:'③',
+    t1: `Ano de modelo ${topYear[0]} concentra o maior volume`,
+    t2: `${topYear[1]} venda(s) correspondem a veículos ano ${topYear[0]}, o pico de saída dentro do período filtrado.`
+  });
+
+  items.push({
+    icon:'④',
+    t1: `Demanda pulverizada geograficamente`,
+    t2: `${singleCityShare}% das cidades no recorte registram apenas uma venda, sugerindo uma base de clientes distribuída em vez de concentrada em poucos polos.`
+  });
+
+  list.innerHTML = items.map(it=>`
+    <div class="insight-line">
+      <div class="insight-icon">${it.icon}</div>
+      <div class="insight-text">
+        <div class="t1">${it.t1}</div>
+        <div class="t2">${it.t2}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function render(){
+  const data = getFiltered();
+  updateKPIs(data);
+  updateModelChart(data);
+  updatePayChart(data);
+  updateYearChart(data);
+  updateCityTable(data);
+  updateInsights(data);
+}
+
+['fModel','fYear','fCity','fPay'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  ['fModel','fYear','fCity','fPay'].forEach(id=> document.getElementById(id).value='');
+  render();
+});
+
+populateFilters();
+render();
+</script>
+</body>
+</html>
